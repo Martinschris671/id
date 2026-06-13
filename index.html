@@ -1278,7 +1278,11 @@
           idNum = getLetter() + getDigits(11);
         if (state === "WA") idNum = getLetter() + getLetter() + getDigits(10);
 
-        const ssn = `000-${pad(randomNum(10, 99))}-${getDigits(4)}`;
+        // Real SSN format rules: Area (001-899, excluding 666), Group (01-99), Serial (0001-9999)
+        let ssnArea = randomNum(1, 899);
+        if (ssnArea === 666) ssnArea = 667;
+        const ssn = `${ssnArea.toString().padStart(3, "0")}-${pad(randomNum(1, 99))}-${randomNum(1, 9999).toString().padStart(4, "0")}`;
+
         const dob = `${pad(birthMonth)}/${pad(birthDay)}/${birthYear}`;
         const exp = `${pad(birthMonth)}/${pad(birthDay)}/${expYear}`;
         const iss = `${pad(randomNum(1, 12))}/${pad(birthDay)}/${String(issueYear).slice(-2)}`;
